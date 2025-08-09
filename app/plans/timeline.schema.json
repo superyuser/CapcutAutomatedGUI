@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Timeline Edit Plan",
+  "description": "Editor-agnostic timeline plan for video editing automation",
+  "type": "object",
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "duration": { "type": "number", "description": "Target duration in seconds" },
+        "fps": { "type": "number", "default": 30 },
+        "resolution": {
+          "type": "object",
+          "properties": {
+            "width": { "type": "integer" },
+            "height": { "type": "integer" }
+          },
+          "required": ["width", "height"]
+        }
+      },
+      "required": ["title", "duration"]
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "enum": ["video", "audio", "image"] },
+          "path": { "type": "string" },
+          "duration": { "type": "number" },
+          "metadata": { "type": "object" }
+        },
+        "required": ["id", "type", "path"]
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "enum": ["video", "audio"] },
+          "clips": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "assetId": { "type": "string" },
+                "startTime": { "type": "number", "description": "Timeline start in seconds" },
+                "endTime": { "type": "number", "description": "Timeline end in seconds" },
+                "sourceStart": { "type": "number", "description": "Source clip start in seconds" },
+                "sourceEnd": { "type": "number", "description": "Source clip end in seconds" },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": { "type": "string" },
+                      "parameters": { "type": "object" },
+                      "startTime": { "type": "number" },
+                      "endTime": { "type": "number" }
+                    },
+                    "required": ["type"]
+                  }
+                }
+              },
+              "required": ["assetId", "startTime", "endTime"]
+            }
+          }
+        },
+        "required": ["id", "type", "clips"]
+      }
+    },
+    "cuts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "time": { "type": "number", "description": "Cut time in seconds" },
+          "type": { "enum": ["hard", "fade", "dissolve"] },
+          "reason": { "type": "string", "description": "Why this cut was made" }
+        },
+        "required": ["time", "type"]
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "startTime": { "type": "number" },
+          "duration": { "type": "number" },
+          "parameters": { "type": "object" }
+        },
+        "required": ["type", "startTime", "duration"]
+      }
+    },
+    "export": {
+      "type": "object",
+      "properties": {
+        "format": { "type": "string", "default": "mp4" },
+        "quality": { "enum": ["low", "medium", "high", "ultra"] },
+        "outputPath": { "type": "string" }
+      }
+    }
+  },
+  "required": ["metadata", "assets", "tracks"]
+}

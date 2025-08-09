@@ -1,0 +1,32 @@
+{
+  "name": "capcut-automation-overlay",
+  "version": "1.0.0",
+  "description": "Prompt-driven CapCut automation overlay with Electron and Playwright",
+  "main": "dist/app/main.js",
+  "scripts": {
+    "dev": "concurrently \"tsc -w\" \"wait-on dist/app/main.js && electron dist/app/main.js\"",
+    "build": "tsc",
+    "start": "npm run build && electron dist/app/main.js",
+    "capcut": "ts-node app/adapters/capcut/run_capcut.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["capcut", "automation", "electron", "playwright", "video-editing"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "concurrently": "^8.0.0",
+    "electron": "^25.0.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0",
+    "wait-on": "^7.0.0"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.40.0",
+    "playwright": "^1.40.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  }
+}
